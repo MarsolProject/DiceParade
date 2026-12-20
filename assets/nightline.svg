@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<defs>
+  <pattern id="lights" width="6" height="10" patternUnits="userSpaceOnUse">
+    <rect width="6" height="10" fill="#180a4e"/>
+    <path stroke="#18fcff" stroke-width="1.6" d="M1 2h2M4 5h1M1 8h2"/>
+    <path stroke="#fd46f1" d="M1 5h1.8M4 8h1"/>
+  </pattern>
+</defs>
+<path fill="#572099" d="M0 49h8v9h6V41h7v10h8v5h5V44h6v13h5v5h8v-9h9V39h8v12h8V28h5v16h10v8h7v22H0Z"/>
+<path fill="url(#lights)" stroke="#fc52ff" stroke-width="1" d="M0 60h4V39h4V27h2v12h4v25h5V52h7v16h7v-8h5v9h7v-5h7V52h2v-5h3v5h3v10h7v5h4V48h9v14h4V37h4v-6h3v6h3v23h6v18H0Z"/>
+<path fill="#1b0750" d="M0 75h100v25H0z"/>
+<path stroke="#fd36fd" fill="none" stroke-width=".9" d="M0 79h100M0 85h100M0 94h100M50 75v25M40 75l-9 25M30 75L9 100M20 75L0 88M60 75l9 25M70 75l21 25M80 75l20 13"/>
+<path stroke="#6effff" stroke-width="2" d="M0 75h100"/>
+</svg>

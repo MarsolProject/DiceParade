@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <g id="koi">
+      <path fill="#ff9e32" d="M32 36Q12 29 10 42L26 48M44 30Q53 16 63 27L47 41M26 69Q10 79 25 93L29 80L41 90Q47 80 26 69"/>
+      <path fill="#fff9d6" d="M24 75Q24 58 42 46C77 14 35 1 27 36Q19 49 24 75"/>
+      <path fill="#ff4515" d="M29 33Q40 17 48 29Q46 40 29 33M24 49Q30 42 40 47L32 56Q24 55 24 49"/>
+      <circle cx="49" cy="28" r="2" fill="#161129"/>
+    </g>
+  </defs>
+  <use href="#koi"/><use href="#koi" transform="rotate(180 50 50)"/>
+</svg>

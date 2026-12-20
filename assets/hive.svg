@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path fill="none" stroke="#71310d" stroke-width="4" opacity=".62" d="M0 0V16L25 33 50 16V0M50 16L75 33 100 16V0M25 33V66L0 83V100M25 66L50 83 75 66V33M50 83V100M75 66L100 83V100"/><path fill="#fff" opacity=".42" d="M30 36L48 24 35 40 30 55ZM55 0H70L55 11Z"/>
+</svg>

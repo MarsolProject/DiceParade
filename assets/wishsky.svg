@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<defs>
+  <g id="cloud">
+    <path fill="#ffbdfe" d="M-18 4a9 9 0 0 1 6-16 13 13 0 0 1 24 0 9 9 0 0 1 6 16Z"/>
+    <path fill="#fff6fe" d="M-20 0a9 9 0 0 1 8-12 13 13 0 0 1 24 0 9 9 0 0 1 8 12Z"/>
+    <path stroke="#6c4984" stroke-width="2.4" stroke-linecap="round" d="M-5-6v1M5-6v1"/>
+    <path fill="none" stroke="#6c4984" d="M-2-5q2 4 4 0"/>
+  </g>
+  <path id="star" fill="#fff78b" stroke="#fff" d="M0-7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+</defs>
+<use xlink:href="#cloud" transform="translate(20 53) scale(.82)"/>
+<use xlink:href="#cloud" transform="translate(80 59) scale(.92)"/>
+<use xlink:href="#cloud" transform="translate(45 86) scale(.68)"/>
+<use xlink:href="#star" x="52" y="14"/><use xlink:href="#star" x="12" y="79"/><use xlink:href="#star" x="91" y="23"/>
+<use xlink:href="#star" transform="translate(36 28) scale(.5)"/><use xlink:href="#star" transform="translate(70 78) scale(.6)"/>
+</svg>

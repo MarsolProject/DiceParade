@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<defs>
+  <linearGradient id="cap" x2="0" y2="1">
+    <stop stop-color="#fff6ff"/><stop offset=".32" stop-color="#ff93fe"/>
+    <stop offset=".8" stop-color="#dd27ff"/><stop offset="1" stop-color="#ffbcff"/>
+  </linearGradient>
+  <g id="friend">
+    <g fill="none" stroke-linecap="round" stroke-width="2">
+      <path stroke="#00ffff" d="M-10 0c10 8-10 11 0 23M3 0c-9 9 10 11 0 23"/>
+      <path stroke="#ffd2ff" d="M-4 0c11 9-9 12 1 28M9 0c-6 9 8 9 3 17"/>
+    </g>
+    <path fill="url(#cap)" stroke="#ffe1ff" d="M-16 0a16 16 0 0 1 32 0q-4 6-8 0-4 6-8 0-4 6-8 0-4 6-8 0"/>
+    <path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M-11-7q2-4 7-5"/>
+    <circle cx="-5" cy="-4" r="1.6" fill="#422560"/><circle cx="5" cy="-4" r="1.6" fill="#422560"/>
+    <path d="M-2-4q2 4 4 0" fill="none" stroke="#422560"/>
+  </g>
+</defs>
+<use xlink:href="#friend" transform="translate(20 51) rotate(-16) scale(.88)"/>
+<use xlink:href="#friend" transform="translate(53 22) rotate(8) scale(.65)"/>
+<use xlink:href="#friend" transform="translate(79 54) rotate(15) scale(1.08)"/>
+<use xlink:href="#friend" transform="translate(44 78) rotate(-7) scale(.62)"/>
+</svg>

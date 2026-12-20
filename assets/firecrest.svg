@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<defs>
+  <linearGradient id="blaze" x2="0" y2="1">
+    <stop stop-color="#ff174c"/><stop offset=".56" stop-color="#ff5500"/><stop offset=".9" stop-color="#ffd710"/>
+  </linearGradient>
+</defs>
+<path fill="url(#blaze)" d="M0 64Q9 57 9 30Q18 34 17 51C25 38 12 17 34 8C24 30 47 27 38 61Q54 50 49 33Q61 35 61 51C70 36 52 19 72 0Q68 22 82 34Q91 45 84 62Q94 58 92 37Q98 44 100 64V100H0Z"/>
+<path fill="#ffcb04" d="M0 88Q15 80 9 52Q21 62 18 75C29 68 20 54 29 34Q42 51 33 77Q48 68 51 51Q62 56 57 76C80 62 59 48 72 27Q88 54 76 83Q89 76 92 60Q94 81 100 88V100H0Z"/>
+<path fill="#fffea5" d="M0 94Q24 89 28 62Q39 78 32 92Q45 86 49 76Q56 83 53 93Q69 85 70 62Q78 74 75 93Q86 86 89 81L100 94V100H0Z"/>
+<path fill="#ffb420" d="M13 8l3 7-3 7-3-7zM43 7l3 7-3 7-3-7zM88 13l3 7-3 7-3-7z"/>
+</svg>

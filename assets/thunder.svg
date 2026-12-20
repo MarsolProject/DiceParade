@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<defs>
+  <path id="strike" fill="none" stroke-linejoin="bevel" d="M34 0L12 28l14-4L5 63l32-46-13 3L45-4M84-4L60 33l14-3L44 72l33-24-15 31 39-42M98 65L74 97M57 0L42 20l5-1-23 39 13-6-30 52M50 102l12-31"/>
+  <path id="fork" fill="none" d="M23 39L34 28l15-5M23 40l-6-5L0 38M74 30l13-10 13 4M60 33l-9 13-10-1-7 12M79 60l14-5 10-13M26 69l-6 1L2 81M27 69l4 12L16 97M55 90l-11-5-12 6"/>
+</defs>
+<g stroke="#9665ff" opacity=".67" stroke-width="8"><use xlink:href="#strike"/></g>
+<g stroke="#3afcff" stroke-width="3.4"><use xlink:href="#strike"/></g>
+<g stroke="#fff" stroke-width="1.4"><use xlink:href="#strike"/><use xlink:href="#fork"/></g>
+</svg>
