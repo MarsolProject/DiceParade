@@ -1,118 +1,149 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Dice Orbit • Addition Adventure</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101536;color:white;font: bold 16px system-ui;overflow:hidden;user-select:none}
-canvas{width:100%;height:100%;position:fixed;touch-action:none}
-header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;pointer-events:none}
-header{top:0}footer{bottom:0;justify-content:center}
-button,select,.panel{font:inherit;background:#171b42;color:white;border:2px solid #fff4;border-radius:18px;padding:10px 15px;box-shadow:0 4px 0 #07092866}
-button,select{pointer-events:auto;cursor:pointer}button:hover,select:hover{border-color:#6eeeff}
-b{color:#ffdc59}strong{font-size:21px;letter-spacing:-1px}#sum{font-size:22px;color:#81fbe1}#help{font-size:14px;margin-top:3px}footer .panel{text-align:center;min-width:min(420px,94vw)}
-#undo{float:right;margin-left:10px;padding:6px 10px;font-size:14px}
-@media(max-width:670px){strong{display:none}header,footer{padding:7px}button,select,.panel{font-size:13px;padding:8px}#sum{font-size:17px}#help{font-size:12px}}
-@media(max-width:520px){select{max-width:39vw}header{gap:3px}header button,header .panel{padding:7px 5px}}</style>
-<canvas aria-label="Dice arena. Drag or use arrow keys to collect dice."></canvas>
-<style>
-[hidden]{display:none!important}
-#cover{position:fixed;inset:0;display:grid;justify-items:center;align-items:safe center;overflow:auto;background:linear-gradient(135deg,#080d3380,#221456ad);backdrop-filter:blur(6px);padding:14px}
-.card{background:linear-gradient(145deg,#222958,#101536);border:2px solid #818ffa66;border-radius:30px;padding:clamp(15px,3vw,30px);width:min(590px,100%);box-shadow:0 25px 80px #07052888;text-align:center}
-h1{font-size:clamp(32px,6vw,50px);letter-spacing:-2px;margin:0;line-height:1.1;font-weight:1000}
-h2{margin:4px 0 12px}p{font-weight:550;line-height:1.45;color:#dbe1ff;margin:12px auto}
-#stats,#record{color:#ffe38a;font-size:14px;margin:12px 0}
-.row{display:flex;gap:8px;margin:12px 0;align-items:stretch}
-.row>*{flex:1;min-width:0}
-.row button{padding:11px 3px;border-radius:15px}
-.mode span{display:block;font-size:29px;margin-bottom:5px}
-.mode[aria-pressed=true]{background:#344579;border-color:#79ffde;color:#96ffe5}
-.card label{display:block;text-align:left;color:#c1ccff;font-size:13px}
-.card select{width:100%;max-width:none;margin-top:5px;font-size:14px;padding:10px 7px;border-radius:12px}
-.primary{color:#0b2543;background:#76f5d6;box-shadow:0 4px #279f9c;font-weight:900}
-#tutorialDice button{font-size:38px}
-#demo{font-size:26px;color:#7cffe1}
-#storage{color:#ffbf94;font-size:13px}
-#clock{color:#85ffdb}
-#hud{flex-wrap:wrap;justify-content:center}
-#hud .panel{font-variant-numeric:tabular-nums}
-@media(max-width:600px){.card p{font-size:14px}.mode{font-size:12px}.row{gap:5px}#hud{gap:4px}#session{display:none}}
-</style>
-<header id="hud" hidden><button id="pause">Ⅱ Menu</button><div class="panel" id="session"></div><div class="panel">⭐ <b id="stars">0</b> · <span id="score">0</span> pts</div><div class="panel" id="clock" hidden></div><button id="sound" aria-label="Toggle sound">🔊</button></header>
-<div class="panel" id="ranking" hidden></div><footer hidden><div class="panel"><button id="undo">Undo</button><div id="sum" aria-live="polite"></div><div id="help"></div></div></footer>
-<div id="cover"><main class="card">
-<section id="menu">
-<h1>DICE <b>ORBIT</b></h1>
-<div id="profile"><select id="players" aria-label="Choose player"></select><div id="stats"></div></div>
-<button class="primary" id="resume" hidden></button>
-<div class="row">
-<button class="mode" data-mode="0"><span>🌱</span>Learning</button>
-<button class="mode" data-mode="1"><span>⏱️</span>Timed</button>
-<button class="mode" data-mode="2"><span>🎯</span>Number Bonds</button>
-</div>
-<p id="description"></p>
-<div class="row">
-<label>World<select id="world"><option>🚀 Space Station</option><option>🏁 Monster Truck Raceway</option><option>🧱 Color Block World</option><option>🦕 Dino Valley</option><option>🏴‍☠️ Pirate Cove</option><option>🐧 Glacier Peak</option></select></label>
-<label>Difficulty<select id="level"><option>Beginner</option><option>Normal</option><option>Challenge</option><option>Expert</option></select></label>
-</div>
-<label id="bondLabel" hidden>Practice making<select id="bond"></select></label>
-<label id="raceLine"><input type="checkbox" id="race"> Race Ace &amp; Zip for the most goals</label><p id="rules"></p><div id="record"></div>
-<div class="row"><button id="learn">How to play</button><button class="primary" id="play">Play</button></div>
-<div class="row" id="tools"><button id="openCloset">★ Skins &amp; achievements</button><button id="openAdults">Parents &amp; teachers</button></div><small id="replace"></small>
-</section>
-<style>
-#cover{padding:10px}.card{padding:18px 22px}.card p{margin:8px auto}.card .row{margin:9px 0}
-#raceLine{text-align:center;font-size:15px;color:#8fffe6}
-input{accent-color:#28e4ba;width:18px;height:18px;vertical-align:middle}
-#ranking{position:fixed;top:71px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:14px;padding:5px 12px}
-#closet button,#tools button{font-size:14px}
-#closet button[aria-pressed=true]{border-color:#79ffde}
-#closet button:disabled{opacity:.62}
-#closet i{display:block;margin:0 auto 6px;width:34px;height:34px;border-radius:9px}
-#closet i.ring{border-radius:50%;box-shadow:inset 0 0 0 7px var(--rim)}
-#medals{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
-#medals div{padding:9px;background:#101333;border-radius:12px;font-size:14px}
-#medals small{display:block;color:#c8ceeb;font-weight:500}
-.won{color:#ffd558}.locked{color:#a6b3dc}
-table{margin:12px auto;width:100%;font-size:14px}td{background:#152044;padding:4px}
-@media(max-width:600px){.card{padding:14px 10px}#closet button,#tools button{font-size:11px}#ranking{top:50px}}
-</style>
-<section id="closet" hidden>
-<h2>Rewards</h2><p id="balance"></p>
-Hole skins<div class="row" id="ring"></div>
-Dice skins<div class="row" id="die"></div>
-<p>Each goal earns a star. Unlocks are yours to keep.</p>
-<div id="medals"></div><button class="primary" id="closeCloset">Done</button></section>
-<style>
-#profile{display:flex;gap:10px;align-items:center;justify-content:center}
-#players{width:auto;max-width:60%;margin:0}
-.card input[type=password],.card input[type=text]{width:100%;height:42px;padding:8px 12px;border:1px solid #889ad9;background:#101536;color:white;border-radius:12px;font:inherit;margin:4px auto}
-#who{overflow-wrap:anywhere;color:#83ffdc}
-#pinError,#nameMsg{color:#ffd184}
-</style>
-<section id="gate" hidden><h2 id="pinHeading"></h2><p id="pinNote"></p>
-<form id="pinForm" autocomplete="off">
-<label>PIN<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>
-<label id="setup">Confirm PIN<input id="confirmPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>
-<div id="pinError" role="alert"></div><div class="row"><button id="pinBack" type="button">Cancel</button><button class="primary" id="pinGo">Unlock</button></div></form></section><section id="adults" hidden><h2>Parents &amp; teachers</h2><div id="who"></div>
-<details><summary>Manage players &amp; PIN</summary>
-<div class="row"><input type="text" aria-label="Current player name" id="childName" maxlength="24"><button id="rename">Rename</button></div>
-<div class="row"><input type="text" placeholder="New player name" aria-label="New player name" id="newName" maxlength="24"><button id="addChild">Add &amp; switch</button></div>
-<div id="nameMsg" role="status"></div><button id="changePin">Change PIN</button></details>
-<p>Choose settings for new games. Paused games keep their original rules.</p>
-<div class="row"><label>Highest goal<select id="limit"></select></label><label>Timed round<select id="minutes"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label></div>
-<label><input type="checkbox" id="allow"> Allow races against computer players</label>
-<h3>Practice report</h3><p>Clean means completed without a rejected die. Counts apply to this profile.</p>
-<table><thead><tr><th>Goal</th><th>Solved</th><th>Clean</th></tr></thead><tbody id="report"></tbody></table>
-<p id="empty">Complete a goal to start your report.</p>
-<div class="row"><button id="cancel">Cancel</button><button class="primary" id="apply">Save settings</button></div></section><section id="guide" hidden>
-<h2>Can you make 4?</h2>
-<p>The ring shows your goal. The middle shows your total. In the game, drag or use the arrow keys to move the black opening under a die. Count the dots on top.</p>
-<div id="demo" aria-live="polite"></div>
-<div class="row" id="tutorialDice"><button aria-label="One">⚀</button><button aria-label="Three">⚂</button><button aria-label="Five">⚄</button></div>
-<p id="tip" aria-live="polite"></p>
-<p>Use at least two dice. Reach the exact goal to grow and earn a star. Undo removes your last die. Press Escape or Menu to pause.</p>
-<div class="row"><button id="again">Try again</button><button class="primary" id="back">Main menu</button></div>
-</section>
-<section id="results" hidden><h2>Time’s up!</h2><p id="summary"></p><div class="row"><button id="home">Main menu</button><button class="primary" id="retry">Play again</button></div></section>
-<div id="storage"></div>
-</main></div>
-<script src="three.min.js"></script><script src="game.js"></script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#62cfff">
+  <title>Dice Parade</title>
+  <link rel="icon" href="assets/pancakes.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cosmetics.css">
+  <link rel="stylesheet" href="spectacle.css">
+  <link rel="stylesheet" href="modes.css">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="prints.css">
+  <script src="audio.js" defer></script>
+  <script src="cosmetics.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="arcade.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="modes.js" defer></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="album" viewBox="0 0 40 40">
+      <rect x="5" y="4" width="30" height="33" rx="5" fill="#fff" stroke="currentColor" stroke-width="3"/>
+      <rect x="5" y="2" width="30" height="30" rx="5" fill="#9455ee" stroke="currentColor" stroke-width="3"/>
+      <path d="M11 3V32" stroke="#5a29a3" stroke-width="3"/>
+      <use href="#star" x="13" y="7" width="20" height="20"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 32 32">
+      <path d="M9 15V10a7 7 0 0 1 14 0V15" stroke="currentColor" stroke-width="4" fill="none"/>
+      <rect x="4" y="13" width="24" height="17" rx="4" fill="currentColor"/>
+      <path d="M16 20V24" stroke="white" stroke-linecap="round" stroke-width="4"/>
+    </symbol>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff682"/><stop offset=".5" stop-color="#ffdc26"/><stop offset="1" stop-color="#ff9600"/></linearGradient>
+    <symbol id="star" viewBox="0 0 50 50">
+      <path d="M21 6Q25 -2 29 6L34 15 45 17Q51 18 46 24L39 31 40 42Q41 49 34 46L25 41 15 46Q9 49 10 42L11 31 4 24Q-1 18 6 17L16 15Z" fill="url(#gold)" stroke="#ac530d" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M21 17L25 9M10 21L15 20" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cup" viewBox="0 0 50 50">
+      <g stroke="#a95d16" stroke-linejoin="round" stroke-width="2.6" fill="url(#gold)">
+        <path d="M14 9H2Q2 27 19 27L16 22Q8 21 8 14H14M36 9H48Q48 27 31 27L34 22Q42 21 42 14H36"/>
+        <path d="M11 5H39Q38 28 28 31V37L36 40V44H14V40L22 37V31Q11 28 11 5Z"/>
+      </g><path d="M17 11Q17 21 21 23" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 32 32"><path d="M3 11H9L17 4V28L9 21H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor"/><path d="M21 11Q26 16 21 21M25 6Q34 16 25 26" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></symbol>
+    <symbol id="quiet" viewBox="0 0 32 32"><path d="M3 11H9L17 4V28L9 21H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="currentColor"/><path d="M22 12L30 20M30 12L22 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="gear" viewBox="0 0 32 32"><g fill="none" stroke="currentColor"><circle cx="16" cy="16" r="9" stroke-width="6"/><path d="M16 1V7M16 25V31M1 16H7M25 16H31M5 5L10 10M22 22L27 27M5 27L10 22M22 10L27 5" stroke-width="6"/></g></symbol>
+    <symbol id="dice" viewBox="0 0 58 46">
+      <g transform="translate(32 0) rotate(18)"><rect width="25" height="25" rx="6" fill="white" stroke="currentColor" stroke-width="3"/>
+        <g fill="currentColor"><circle cx="7" cy="7" r="2.9"/><circle cx="18" cy="18" r="2.9"/><circle cx="7" cy="18" r="2.9"/><circle cx="18" cy="7" r="2.9"/></g></g>
+      <g transform="translate(2 17) rotate(-20)"><rect width="29" height="29" rx="7" fill="white" stroke="currentColor" stroke-width="3.5"/>
+        <g fill="currentColor"><circle cx="7" cy="7" r="3.2"/><circle cx="14.5" cy="14.5" r="3.2"/><circle cx="22" cy="22" r="3.2"/></g></g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 30 36"><path fill="currentColor" d="M15 0Q17 16 30 18Q17 20 15 36Q13 20 0 18Q13 16 15 0"/></symbol>
+    <symbol id="coin" viewBox="0 0 48 48">
+      <circle cx="24" cy="25" r="21" fill="#f48c09" stroke="#9b4808" stroke-width="3"/>
+      <circle cx="24" cy="22" r="20" fill="url(#gold)" stroke="#bd6406" stroke-width="2"/>
+      <circle cx="24" cy="22" r="15" fill="#ffb812" stroke="#eba00b" stroke-width="2"/>
+      <path d="M24 9L33 22 24 35 15 22Z" fill="#fff681" stroke="#c97700" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+<main id="lobby">
+  <h1><span>Dice</span> <span>Parade</span></h1>
+  <nav class="homeTools" aria-label="My rewards">
+    <button id="homeAlbum"><svg aria-hidden="true"><use href="#album"/></svg>Collection</button>
+    <button id="homeGallery"><svg aria-hidden="true"><use href="#cup"/></svg>Showcase</button>
+    <button id="homeChest" title="Mystery chest"><img src="assets/chest.webp" alt="">Chest <svg aria-hidden="true"><use href="#coin"/></svg><span id="homeBalance">0</span></button>
+  </nav>
+  <small id="saveWarning" hidden>Local storage is off. Saves last until you close or reload this page.</small>
+  <div class="modes">
+    <section class="mode" data-mode="trails" aria-labelledby="trailsTitle">
+      <div class="poster"><img src="assets/bunny.webp" alt=""><img src="assets/dragon.webp" alt=""><img src="assets/chef.webp" alt=""></div>
+      <h2 id="trailsTitle">Dice Trails</h2>
+      <p>Play 3 games to win a chest!</p>
+      <div class="modeActions">
+        <button data-new>New Game</button><button data-continue disabled>Continue</button>
+      </div>
+      <small></small>
+    </section>
+    <section class="mode" data-mode="adventure" aria-labelledby="adventureTitle">
+      <div class="poster"><img src="assets/truck.webp" alt=""></div>
+      <h2 id="adventureTitle">Dice Adventure</h2>
+      <p>Beat the trials to race your truck!</p>
+      <div class="modeActions">
+        <button data-new>New Game</button><button data-continue disabled>Continue</button>
+      </div>
+      <small></small>
+    </section>
+    <section class="mode" data-mode="puzzles" aria-labelledby="puzzlesTitle">
+      <div class="poster"><img src="assets/bee.webp" alt=""><img src="assets/fox.webp" alt=""><img src="assets/honey.webp" alt=""></div>
+      <h2 id="puzzlesTitle">Dice Puzzles</h2>
+      <p>Move objects to solve stories!</p>
+      <div class="modeActions">
+        <button data-new>New Game</button><button data-continue disabled>Continue</button>
+      </div>
+      <small></small>
+    </section>
+    <section class="mode" data-mode="flash" aria-labelledby="flashTitle">
+      <div class="poster"><div id="showCar"></div></div>
+      <h2 id="flashTitle">Dice Flash</h2>
+      <p>Pick a lane and race to 10!</p>
+      <div class="modeActions">
+        <button data-new>New Game</button><button data-continue disabled>Continue</button>
+      </div>
+      <small></small>
+    </section>
+  </div>
+</main>
+<main id="game" data-scene="0" hidden>
+  <div class="scene meadow"></div><div class="scene space"></div><div class="scene valley"></div>
+  <div class="scene river"></div><div class="scene bay"></div><div class="scene rails"></div>
+  <div class="scene garden"></div><div class="scene ice"></div><div class="scene beach"></div><div class="scene jungle"></div>
+  <header>
+    <div class="stats">
+      <button id="home" class="round" title="Game modes" aria-label="Game modes"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 15 16 2l15 13-3 3-2-2v13h-7v-9h-6v9H6V16l-2 2Z"/></svg></button>
+      <div title="Stars"><svg aria-hidden="true"><use href="#star"/></svg><span class="sr">Stars </span><span id="score">0</span></div>
+      <div title="Personal best"><svg aria-hidden="true"><use href="#cup"/></svg><span class="sr">Best </span><span id="best">0</span></div>
+      <button id="collection" class="round" title="My collection" aria-label="My collection"><svg aria-hidden="true"><use href="#album"/></svg></button>
+    </div>
+    <h1><span>Dice</span> <span id="modeName">Trails</span></h1>
+    <div class="tools">
+      <button id="shop" class="round" title="Mystery chest"><svg aria-hidden="true"><use href="#coin"/></svg><span id="balance">0</span><img src="assets/chest.webp" alt=""></button>
+      <button class="round" id="soundSwitch" aria-label="Mute"><svg><use href="#sound"/></svg></button>
+      <button class="round" id="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button>
+    </div>
+  </header>
+  <section id="course" aria-label="Monster truck course" hidden></section>
+  <section id="arcade" hidden></section>
+  <button id="backToMap" hidden></button>
+  <div class="stage">
+    <div id="combo" hidden></div>
+    <section class="board" aria-labelledby="title">
+      <div class="banner"><h2 id="title"></h2></div>
+      <button class="round" id="help" aria-label="How to play">?</button>
+      <div id="play"></div>
+    </section>
+    <div class="friend left"></div><div class="friend right"></div>
+  </div>
+  <ol id="route" aria-label="Parade stops"></ol>
+  <div id="announce" class="sr" role="status"></div>
+  <div id="effects" aria-hidden="true"></div>
+</main>
+<dialog id="popup" aria-labelledby="dialogTitle"><form method="dialog"><button aria-label="Close" class="round close">×</button></form><div id="content"></div></dialog>
+</body>
+</html>

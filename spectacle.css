@@ -1,0 +1,196 @@
+/* Two clipped layers over the die paint, below both pips and numerals.
+   Reset on each swatch so chest choices never inherit the active effects. */
+[data-skin]{
+  --foil-display:none;--layer:none;--detail:none;
+  --layer-motion:none;--detail-motion:none;--bleed:0;--detail-bleed:0;--layer-clip:none;
+  --dust:radial-gradient(circle,#fff 2%,transparent 7%) 0 0/19% 23%,
+    radial-gradient(circle,#b7fbff 1%,transparent 6%) 3px 2px/27% 31%;
+}
+.die .foil{
+  display:var(--foil-display);position:absolute;pointer-events:none;
+  inset:0;z-index:-1;border-radius:20%;overflow:hidden;
+}
+.foil::before,.foil::after{content:"";position:absolute;inset:0}
+.foil::before{inset:var(--bleed);clip-path:var(--layer-clip);background:var(--layer);animation:var(--layer-motion)}
+.foil::after{inset:var(--detail-bleed);background:var(--detail);animation:var(--detail-motion)}
+.die.b .foil{filter:var(--tint)}
+.die.b .foil::before,.die.b .foil::after{animation-delay:-2s}
+@keyframes orbit{to{rotate:360deg}}
+@keyframes bob{from{translate:0 5%}to{translate:0 -5%}}
+@keyframes shimmer{from{opacity:.62}to{opacity:1}}
+
+/* Solar Eclipse */
+[data-skin="24"]{
+  --foil-display:block;--a:#ee4a06;--b:#3614aa;--halo:#ff9e24;
+  --paint:var(--dust),radial-gradient(#f92304 22%,#681235 51%,#16082d 77%);
+  --layer:repeating-conic-gradient(#ff970000,#ffae3066 4deg,#ffcf5faa 6deg,#ff5d0000 10deg,#ffa20a44 17deg,#ff690000 20deg);
+  --bleed:-24%;--layer-motion:orbit 26s linear infinite;
+  --detail:radial-gradient(circle,#08041c 24%,#2a0924 29%,#ff9e38 31%,#ffffcf 32% 33%,#ffb613 35%,#ff5614a6 41%,transparent 57%),
+    radial-gradient(circle at 65% 32%,#fff 0 2%,#ffeb6c 5%,transparent 16%);
+  --detail-motion:corona 2.8s ease-in-out infinite alternate;--tint:hue-rotate(219deg);
+}
+@keyframes corona{to{scale:1.1;filter:brightness(1.22)}}
+
+/* Neon City */
+[data-skin="25"]{
+  --foil-display:block;--a:#8d21df;--b:#0069cc;--halo:#ff0bfa;
+  --paint:var(--dust),linear-gradient(#191574,#7025c6 28%,#ff388e 53%,#ffb429 72%);
+  --layer:repeating-linear-gradient(transparent 0 6%,#fd2788 6% 8%),
+    linear-gradient(#fffeb1,#ffb318 47%,#ff1564);
+  --layer-clip:circle(27% at 50% 40%);--layer-motion:sundown 5s ease-in-out infinite alternate;
+  --detail-bleed:0 -50%;--detail:url("assets/nightline.svg") 0 0/50% 100%;
+  --detail-motion:panTile 22s linear infinite;--tint:hue-rotate(55deg);
+}
+@keyframes sundown{to{translate:0 12%}}
+@keyframes panTile{from{translate:25% 0}to{translate:-25% 0}}
+
+/* Jelly Jam */
+[data-skin="26"]{
+  --foil-display:block;--a:#006fd4;--b:#41159c;--halo:#38ffec;
+  --paint:repeating-linear-gradient(112deg,transparent 8% 14%,#b1fff924 18%,transparent 21%),
+    linear-gradient(#04eee4,#0067cc 39%,#26085e 93%);
+  --layer:radial-gradient(circle,transparent 10%,#d9ffff 12%,transparent 17%) 0 0/24% 34%,
+    radial-gradient(circle,#fff9 4%,transparent 8%) 0 0/17% 23%;
+  --layer-motion:bubblesUp 7s linear infinite;
+  --detail:url("assets/jellies.svg") center/100% 100%;
+  --detail-motion:bob 2.7s ease-in-out infinite alternate;--tint:hue-rotate(52deg);
+}
+@keyframes bubblesUp{to{background-position:0 -103.03%,0 -119.48%}}
+
+/* Dragon Fire */
+[data-skin="27"]{
+  --foil-display:block;--a:#ff3e11;--b:#0295ff;--halo:#ff6a18;
+  --paint:linear-gradient(#2a063c,#aa0634 66%,#ff592a);
+  --bleed:0 -50%;--layer:url("assets/firecrest.svg") 0 0/50% 100%;
+  --layer-motion:panTile 5s linear infinite reverse;
+  --detail:url("assets/firecrest.svg") center bottom/90% 88% repeat-x;
+  --detail-motion:blaze 1.7s ease-in-out infinite alternate;--tint:hue-rotate(185deg);
+}
+@keyframes blaze{from{scale:1.06 1.03}to{scale:1.2 1.34;translate:5% -6%}}
+
+/* Lava Lamp */
+[data-skin="28"]{
+  --foil-display:block;--a:#f70b8c;--b:#3916b9;--halo:#fe3cff;
+  --paint:linear-gradient(150deg,#550c91,#fa188a 48%,#5409af);
+  --layer:radial-gradient(ellipse 17% 28% at 31% 35%,#fff26e,#ff6c05 75%,transparent 80%),
+    radial-gradient(ellipse 23% 33% at 70% 68%,#fdff82,#ff4d00 76%,transparent 81%);
+  --bleed:-30%;--layer-motion:liquid 9s linear infinite;
+  --detail:radial-gradient(circle at 61% 22%,#fff9b8,#ff9e00 7%,transparent 8%),
+    radial-gradient(circle at 33% 71%,#ffcc04,#ff492a 11%,transparent 12%);
+  --detail-motion:orbit 7s linear infinite reverse;--tint:hue-rotate(145deg);
+}
+@keyframes liquid{0%{transform:rotate(0deg)}50%{transform:rotate(180deg) scale(.84,1.2)}100%{transform:rotate(360deg)}}
+
+/* Disco Fever */
+[data-skin="29"]{
+  --foil-display:block;--a:#58bbbd;--b:#bb49ff;--halo:#ff4ee4;
+  --paint:linear-gradient(125deg,#ff2dc3,#5313f9,#00e6ff,#ffee36,#ed338f,#7037ff,#31ffd5);
+  --paint-size:230% 175%;--slide:flow 4s ease-in-out infinite alternate;
+  --layer:conic-gradient(#fff4 25%,#21064f44 25% 50%,transparent 50% 75%,#fff8 75%) 0 0/25% 25%;
+  --layer-motion:shimmer 1s ease-in-out infinite alternate;
+  --detail:linear-gradient(90deg,#1c0951 7%,transparent 9%) 0 0/12.5% 100%,
+    linear-gradient(#1c0951 8%,transparent 10%) 0 0/100% 12.5%,
+    linear-gradient(135deg,transparent 39%,#fff9 49%,transparent 56%) center/240% 210%;
+  --detail-motion:disco 3s ease-in-out infinite alternate;--tint:hue-rotate(60deg);
+}
+@keyframes disco{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 0,100% 100%}}
+
+/* Meteor Rush */
+[data-skin="30"]{
+  --foil-display:block;--a:#2132b7;--b:#a81aaf;--halo:#657bff;
+  --paint:var(--dust),radial-gradient(circle,#14093f 12%,#0642ad 43%,#04eaff 91%);
+  --layer:repeating-conic-gradient(transparent 0deg 6deg,#FFFF99 7deg,transparent 8deg 16deg,#56faff 18deg,transparent 20deg 37deg,#ff59ea 39deg,transparent 41deg 45deg);
+  --layer-motion:orbit 30s linear infinite;--bleed:-22%;
+  --detail:radial-gradient(circle,#180636 6%,#250775ae 22%,transparent 44%),
+    repeating-radial-gradient(circle,transparent 0 22%,#afffff88 23%,transparent 25%);
+  --detail-motion:warp 3.8s ease-out infinite;--tint:hue-rotate(83deg);
+}
+@keyframes warp{0%{opacity:.42;scale:1}60%{opacity:1}100%{opacity:.42;scale:1.9}}
+
+/* Frost Bloom */
+[data-skin="31"]{
+  --foil-display:block;--a:#13acdc;--b:#7756fb;--halo:#4bfbff;
+  --paint:var(--dust),linear-gradient(137deg,#022ea5,#13c0de,#5446b5,#0088ce,#2ffff1);
+  --paint-size:190% 180%;--slide:flow 6s ease-in-out infinite alternate;
+  --layer:url("assets/icebloom.svg") center/100% 100% no-repeat;
+  --layer-motion:orbit 21s linear infinite;
+  --detail:linear-gradient(130deg,transparent 42%,#fff9 47%,transparent 49% 51%,#fff7 52%,transparent 55%) center/270% 200%;
+  --detail-motion:flow 4s linear infinite alternate;--tint:hue-rotate(68deg);
+}
+
+/* Thunder Pop */
+[data-skin="32"]{
+  --foil-display:block;--a:#4a16be;--b:#e71377;--halo:#00eaff;
+  --paint:radial-gradient(ellipse at 22% 46%,#0f95ed,transparent 48%),
+    linear-gradient(142deg,#9f13ea,#18055f 37%,#5635cf,#0f0538 72%,#ac38ff);
+  --paint-size:155% 170%;--slide:flow 3s ease-in-out infinite alternate;--tint:hue-rotate(103deg);
+  --layer:url("assets/thunder.svg") center/100% 100%;
+  --layer-motion:shimmer 1.4s ease-in-out infinite alternate;
+  --detail:url("assets/thunder.svg") center/100% 100%;
+  --detail-motion:thunder 3.6s ease-in-out infinite alternate;
+}
+@keyframes thunder{from{transform:scaleX(-1);opacity:.05}to{transform:scaleX(-1);opacity:.59}}
+
+/* Sky Candy */
+[data-skin="33"]{
+  --foil-display:block;--a:#ff83d5;--b:#4fc4ff;--halo:#faa6ff;
+  --paint:radial-gradient(circle at 50% 66%,#7adfff 34%,#8b52ff 35% 39%,#3668ff 40% 44%,#17e7ae 45% 49%,#ffed39 50% 54%,#ff9523 55% 59%,#ff397c 60% 64%,transparent 65%),
+    linear-gradient(#955dff,#4fffee 58%,#ffcbfd);
+  --layer:var(--dust);--layer-motion:shimmer 1.8s ease-in-out infinite alternate;
+  --detail:url("assets/wishsky.svg") center/100% 100%;--detail-motion:bob 3s ease-in-out infinite alternate;
+  --tint:hue-rotate(52deg);
+}
+
+/* Prism Pulse */
+[data-skin="34"]{
+  --foil-display:block;--a:#ff40c5;--b:#10b7ff;--halo:#ff45fb;
+  --paint:conic-gradient(#ff0054,#ffa400,#fff733,#0bff8e,#00efff,#0874ff,#9424fa,#ff22df,#ff0054);
+  --layer:repeating-conic-gradient(#fff9 0deg,#fff1 8deg,#3b008333 9deg,#30004f88 20deg,#fff6 21deg,transparent 30deg);
+  --layer-motion:orbit 13s linear infinite;--bleed:-24%;
+  --detail:url("assets/crystal.svg") center/100% 100%,radial-gradient(circle,#fff 3%,transparent 40%);
+  --detail-motion:shimmer 2.6s ease-in-out infinite alternate;
+  --slide:shift 8s linear infinite;--tint:hue-rotate(130deg);
+}
+
+/* Star Portal */
+[data-skin="35"]{
+  --foil-display:block;--a:#5221cb;--b:#0956b1;--halo:#d348ff;
+  --paint:var(--dust),radial-gradient(#f342dd 2%,#5126b7 40%,#130636 73%);
+  --bleed:-26%;--layer:url("assets/vortex.svg") center/100% 100%;
+  --layer-motion:orbit 10s linear infinite reverse;
+  --detail:var(--dust);--detail-motion:orbit 18s linear infinite;--tint:hue-rotate(71deg);
+}
+
+/* Animated dots keep a steady outline so they are easy to count. */
+:root{
+  --nova:polygon(50% 0,61% 27%,88% 12%,73% 39%,100% 50%,73% 61%,88% 88%,61% 73%,50% 100%,39% 73%,12% 88%,27% 61%,0 50%,27% 39%,12% 12%,39% 27%);
+}
+[data-mark="24"]{
+  --fill:repeating-conic-gradient(#ff2467 0 24deg,#fff 24deg 43deg,#13eaff 43deg 66deg,#ffe341 66deg 90deg);
+  --dot-motion:orbit 6s linear infinite;
+}
+[data-mark="25"]{
+  --cut:var(--heart);--dot-radius:0%;--rim:#fff;--glow:#ff5a1f;
+  --fill:linear-gradient(#ff1d6a,#ff5500,#ffe805,#ff3c00,#d90052);--dot-size:100% 190%;
+  --dot-motion:flow 1.8s ease-in-out infinite alternate;
+}
+[data-mark="26"]{
+  --cut:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);--dot-radius:0%;
+  --fill:conic-gradient(#9cfffd,#06c1ff,#06018a,#9046fc,#fff,#9cfffd);--rim:white;
+  --dot-motion:shift 5s linear infinite;
+}
+[data-mark="27"]{
+  --fill:radial-gradient(circle,#0c032c 34%,transparent 42%),conic-gradient(#3afaff,#ff61b2,#ffdf11,#922bff,#3afaff);
+  --rim:white;--dot-motion:orbit 3.8s linear infinite;
+}
+[data-mark="28"],[data-motif=nova]{--cut:var(--nova);--dot-radius:0%}
+[data-mark="28"]{
+  --fill:radial-gradient(circle,#fffdf7 22%,#f9ff43 40%,#ff8214 74%);
+  --glow:#ffdf12;--dot-motion:lightUp 2s ease-in-out infinite alternate;
+}
+[data-mark="29"]{
+  --fill:radial-gradient(circle at 32% 24%,white 7%,transparent 20%),radial-gradient(circle at 56% 66%,#fff 2%,#72fffc 21%,#613bff 45%,#ec38fd 61%,#fff 72%);
+  --dot-motion:shift 4s linear infinite;--glow:#aafffa;
+}
+[data-motif=wing]{--cut:polygon(50% 39%,33% 13%,5% 3%,0 21%,7% 40%,21% 51%,9% 62%,15% 88%,32% 94%,50% 72%,68% 94%,85% 88%,91% 62%,79% 51%,93% 40%,100% 21%,95% 3%,67% 13%)}
+

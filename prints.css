@@ -1,0 +1,105 @@
+/* IDs match the saved dice catalog. Race cars share the same paint and foil. */
+[data-skin="36"]{
+  --a:#502186;--b:#05356b;--halo:#cc78ff;--tint:hue-rotate(-45deg);
+  --paint:var(--dust),linear-gradient(155deg,#121645,#542481 60%,#dd66d7);
+  --foil-display:block;--layer:url("assets/moonvine.svg") center/100% no-repeat;
+  --detail:var(--dust);--detail-motion:shimmer 1.4s ease-in-out alternate infinite
+}
+[data-skin="37"]{
+  --a:#e22988;--b:#9629d4;--halo:#ff98e3;--tint:hue-rotate(-45deg);
+  --paint:linear-gradient(135deg,#ff87d9,#f02887,#8124cb);
+  --bubble:radial-gradient(circle at 34% 26%,white 4%,transparent 11%),
+    radial-gradient(circle,#ffc7ea33 25%,#fff7 51%,#ffcef0 55%,#ff8cc5 56%,transparent 60%);
+  --foil-display:block;--bleed:-40%;
+  --layer:radial-gradient(circle at 38% 41%,white 3%,transparent 5%) 0 0/31% 31%,
+    radial-gradient(circle,#ffffff10 7%,#fff7 30%,#ffcef0 34%,transparent 36%) 0 0/31% 31%;
+  --layer-motion:bob 1.9s ease-in-out alternate infinite;--detail:var(--bubble);
+  --detail-motion:bob 2.7s ease-in-out alternate-reverse infinite
+}
+[data-skin="38"]{
+  --a:#033553;--b:#191660;--tint:hue-rotate(88deg);--halo:#0ff;
+  --paint:linear-gradient(135deg,#072847,#071629 55%,#04686d);
+  --foil-display:block;--layer:url("assets/wires.svg") center/83%;
+  --layer-motion:shimmer 1.3s alternate infinite;
+  --detail:linear-gradient(125deg,transparent 42%,#72fff982,transparent 58%) center/310% 310%;
+  --detail-motion:flow 3s linear infinite
+}
+[data-skin="39"]{
+  --a:#ff8a00;--b:#81b400;--tint:hue-rotate(51deg);
+  --paint:linear-gradient(40deg,#f24105,#ffb100);
+  --foil-display:block;--layer:radial-gradient(circle,#fff7bb 6%,transparent 7% 56%,#fff8cc 57% 62%,#ffd016 63%),
+    repeating-conic-gradient(#fff7bc 0 5deg,#ffb60050 6deg 40deg);
+  --layer-motion:orbit 15s linear infinite;
+  --detail:radial-gradient(circle,transparent 59%,#ffd016 60%)
+}
+[data-skin="40"]{
+  --a:#007375;--b:#3d279b;--tint:hue-rotate(59deg);
+  --feather:radial-gradient(ellipse at 50% 59%,#210d55 14%,#0aaeff 16% 23%,#69ffe7 24% 27%,#fbc63b 28% 33%,#16a887 34% 44%,transparent 46%);
+  --paint:var(--feather) 0 0/64% 76%,var(--feather) 32% 38%/64% 76%,repeating-conic-gradient(at 50% 120%,#064b68,#02ab91 4deg,#043c50 7deg);
+  --foil-display:block;--detail:linear-gradient(140deg,transparent 42%,#fffbb975,transparent 59%) center/300% 300%;
+  --detail-motion:flow 4s ease-in-out infinite
+}
+[data-skin="41"]{
+  --a:#275ad0;--b:#431ba5;--tint:hue-rotate(40deg);
+  --paint:var(--dust),linear-gradient(145deg,#191152,#3032ba,#00bff1);
+  --foil-display:block;--layer:url("assets/boost.svg") center/96% no-repeat;
+  --layer-motion:bob 1s ease-in-out infinite alternate
+}
+[data-skin="42"]{
+  --a:#ac0628;--b:#90137b;--halo:#ff3275;--tint:hue-rotate(-47deg);
+  --paint:repeating-conic-gradient(from 45deg,#fc3352,#890031 16deg,#f50725 45deg);
+  --foil-display:block;
+  --layer:linear-gradient(115deg,#e06806 12%,#fffbb6 40%,#ffbd18 65%,#ffec75 92%);
+  --layer-clip:polygon(7% 23%,32% 45%,50% 10%,68% 45%,93% 23%,81% 75%,19% 75%,20% 80%,80% 80%,79% 87%,20% 87%);
+  --detail:radial-gradient(circle,#ff1853 7%,#ffd193 8% 10%,transparent 11%),var(--dust);
+  --detail-motion:shimmer 1s infinite alternate
+}
+[data-skin="43"]{
+  --a:#0095a9;--b:#125abe;--tint:hue-rotate(32deg);
+  --paint:repeating-radial-gradient(ellipse at 35% 20%,#25c6bd,#066aa3 17%,#75eafa 18%,#0498ac 22%);
+  --foil-display:block;--layer:url("assets/carp.svg") center/100% no-repeat;
+  --layer-motion:orbit 18s linear infinite
+}
+[data-skin="44"]{
+  --a:#b95b0b;--b:#ba4454;--tint:hue-rotate(-32deg);
+  --paint:url("assets/spots.svg") center/67% 67%,linear-gradient(138deg,#ff7b00,#ffcd48 52%,#dc6614)
+}
+[data-skin="45"]{
+  --a:#0c2699;--b:#700b93;--halo:#ff90ed;
+  --paint:var(--dust),linear-gradient(#200e5f,#4527ba 51%,#191047);
+  --foil-display:block;
+  --layer:linear-gradient(90deg,#fa183a 15%,#ff7818 16% 29%,#ffe733 30% 43%,#13ef77 44% 57%,#00cfff 58% 71%,#5854ff 72% 85%,#fe49fb 86%);
+  --layer-clip:polygon(43% 11%,57% 11%,100% 85%,100% 100%,0 100%,0 85%);
+  --layer-motion:shift 5s linear infinite;
+  --detail:repeating-linear-gradient(transparent 0 8%,#fff9 9% 10%,transparent 11% 20%) 0 0/100% 125%;
+  --detail-motion:flow .65s linear infinite reverse
+}
+[data-skin="46"]{
+  --a:#331354;--b:#212078;--tint:hue-rotate(-40deg);
+  --paint:linear-gradient(145deg,#440493,#250839 49%,#bc3790);
+  --foil-display:block;--layer:url("assets/specters.svg") center/95%;
+  --layer-motion:bob 2.2s ease-in-out infinite alternate;--detail:var(--dust)
+}
+[data-skin="47"]{
+  --a:#74350e;--b:#952055;--tint:hue-rotate(-29deg);--halo:#ffa108;
+  --paint:repeating-radial-gradient(circle at 15% 70%,#722224,#3c1428 13%,#af5123 14%,#452229 17%);
+  --foil-display:block;--layer:url("assets/gear.svg") center/100% no-repeat;
+  --layer-motion:orbit 14s linear infinite;
+  --detail:url("assets/gear.svg") center/100% no-repeat;--detail-bleed:-23% -23% 67% 67%;
+  --detail-motion:orbit 8s linear infinite reverse
+}
+[data-skin="48"]{
+  --a:#d71519;--b:#bc1478;--halo:#ff6500;--tint:hue-rotate(-52deg);
+  --paint:linear-gradient(#3a062b,#d11211,#ff8b00);
+  --foil-display:block;--layer:url("assets/bird.svg") center/100% no-repeat;
+  --layer-motion:bob 1.3s ease-in-out alternate infinite;
+  --detail:var(--dust);--detail-motion:shimmer .85s ease-in-out infinite alternate
+}
+[data-skin="49"]{
+  --a:#501fd0;--b:#af10eb;--halo:#49e5ff;--tint:hue-rotate(70deg);
+  --paint:radial-gradient(#fff,#ff75e7 10%,#5114da 35%,#180353 68%);
+  --foil-display:block;--bleed:-23%;
+  --layer:repeating-conic-gradient(from 30deg,transparent 0 9deg,#5cffee 22deg,#d15afd 31deg,transparent 44deg 60deg);
+  --layer-motion:orbit 12s linear infinite;--detail:var(--dust),radial-gradient(#fff 4%,#fff9 10%,transparent 23% 48%,#1d0047a8);
+  --detail-motion:shift 6s linear infinite
+}

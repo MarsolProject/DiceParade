@@ -1,0 +1,193 @@
+/* In-game boards */
+.practice{position:absolute;right:3rem;bottom:1rem;color:#7031b6;font:2.65rem var(--font)}
+#game:is([data-mode=puzzles],[data-mode=flash]) .scene{display:none}
+#game[data-mode=puzzles]{background:url("assets/garden.webp") center/cover}
+#game[data-mode=flash]{background:url("assets/arena.webp") center/100% 100%}
+#arcade{position:absolute;inset:16rem 0 0;text-align:center;display:grid;place-items:center}
+#arcade.paused *{animation-play-state:paused!important}
+#arcade #verdict{font:3.7rem var(--font);color:#532f8e}
+#arcade.hit #verdict{color:#006b41}
+#arcade.missed #verdict{color:#ae2a36}
+#arcade button:disabled{opacity:1}
+#arcade #lanes .rightPick span{background:#51ffa4;color:#12422b;box-shadow:0 0 0 .55rem white,0 .9rem #11774b}
+#arcade #lanes .wrongPick span{background:#ff7487;color:#6d1424;box-shadow:0 .7rem #862147}
+#arcade .wrongPick{animation:wobble .24s ease-in-out}
+@keyframes wobble{30%{translate:-5% 0}70%{translate:5% 0}}
+.storyBoard,.raceHUD,.results{
+  background:linear-gradient(#fffefa,#fff6d8);border:.59rem solid var(--line);border-radius:4rem;
+  box-shadow:inset 0 0 0 .6rem white,inset 0 -1.1rem #ffdfa7,0 .8rem #8651cc,0 1.4rem #361766,0 2.1rem 2rem #260f5355
+}
+.storyBoard{width:min(112rem,94vw);padding:2.3rem 3rem 3.8rem;margin-bottom:3rem}
+#puzzleStats,#raceStats{display:flex;align-items:center;justify-content:space-evenly;gap:1rem;white-space:nowrap;
+  background:#55299b;border-radius:4rem;color:white;font:3rem var(--font);min-height:6.2rem}
+#puzzleStats b{color:#ffec5b;font-weight:400;margin-left:.7rem}
+#puzzleStats .strikes{color:#ffb49a}
+#story{min-height:16rem;font:900 3.35rem/1.35 Nunito;padding:1.5rem 0;text-wrap:balance}
+#story .quantity{--size:6.5rem;white-space:nowrap;vertical-align:middle;margin:0 .5rem .6rem}
+#story strong{display:block;color:#633bb5;font:3.9rem/1.15 var(--font);margin-top:.9rem}
+.workHint{font:900 2.6rem Nunito}
+.workHint button{font:2.7rem var(--font);margin-left:1rem;padding:.4rem 1.8rem;border-radius:3rem;background:#e7daff;border:.3rem solid #653cad}
+.baskets{display:flex;gap:2.4rem;margin:1.4rem 0}
+.baskets section{width:50%;border:.48rem solid #91483c;border-radius:2.6rem;overflow:hidden;
+  background:repeating-linear-gradient(45deg,#fff1b5 0 1.5rem,#ffebac 1.5rem 3rem);box-shadow:0 .46rem #af6230}
+.baskets h3{background:#f69e42;font:3.3rem/4.4rem var(--font);margin:0;color:#552740}
+.baskets section+section{border-color:#147777;background:repeating-linear-gradient(45deg,#cefffa 0 1.5rem,#b5f9ed 1.5rem 3rem);box-shadow:0 .46rem #076c6c}
+.baskets section+section h3{background:#46dbc7;color:#124464}
+.baskets section>div{height:19rem;display:flex;align-content:center;justify-content:center;flex-wrap:wrap;padding:0 .3rem}
+.baskets button,.heldPiece{width:6.05rem;height:6rem;font:4.8rem/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif;touch-action:none;filter:drop-shadow(0 .25rem .12rem #74330e44)}
+.heldPiece{position:fixed;pointer-events:none;transform:translate(-50%,-65%) scale(1.35);z-index:10}
+.baskets .dragging{opacity:.24!important}
+.storyChoices,.results>div{display:flex;justify-content:center;gap:3rem;margin-top:1.4rem}
+.storyChoices button,.results button{
+  background:linear-gradient(#fff990,#ffca26);border:.45rem solid var(--line);box-shadow:0 .7rem var(--line),inset 0 .5rem #fff9;
+  border-radius:4rem;width:21rem;font:5rem var(--font);min-height:8.6rem
+}
+.storyChoices button:first-child,.results button:first-child{background:linear-gradient(#f7f1ff,#d3b9ff)}
+.storyChoices button:nth-child(2){background:linear-gradient(#b3fffc,#61e8df)}
+#arcade .storyChoices .rightPick{background:#59efa5;color:#12422b;box-shadow:0 .7rem #11774b}
+#arcade .storyChoices .wrongPick{background:#ff8188;color:#6d1424;box-shadow:0 .7rem #862147}
+#arcade.puzzles.rolling .quantity .die{animation-duration:.58s}
+
+/* Race car. Paint and foil use the exact same layers as the equipped dice. */
+#showCar{width:83%;position:absolute;bottom:14%;left:9%;rotate:-7deg;animation:wheelie 3s ease-in-out infinite}
+.racerBody{width:100%;aspect-ratio:1.49;position:relative;filter:drop-shadow(0 .5rem .25rem #24143766);--trim:#281736}
+.racerBody>div,.racerBody .foil,.racerBody .glass,.racerBody .lightsBar,.racerBody .plate,.racerBody .vents{position:absolute}
+.racerBody .paint{background:var(--a);border:max(2px,.32rem) solid var(--trim);overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 .65rem #fffa,inset 0 -.6rem #22083435,0 0 1rem var(--halo)}
+.paint::before,.paint::after{content:"";position:absolute;inset:0}
+.paint::before{background:var(--paint) center/var(--paint-size);animation:var(--slide)}
+.paint::after{background:linear-gradient(100deg,#fffa,transparent 22%,transparent 79%,#160c3b44),linear-gradient(#fff6,transparent 23%,transparent 78%,#13043955);pointer-events:none}
+.paint .foil{display:var(--foil-display);inset:0;overflow:hidden}
+.axle{inset:50% 3% 0;border-radius:13% / 25%;background:linear-gradient(90deg,#241631 20%,transparent 20% 80%,#241631 80%)}
+.cab{inset:1% 13% 44%;border-radius:22% 22% 8% 8% / 65% 65% 15% 15%}
+.glass{inset:13% 7% 9%;background:linear-gradient(124deg,#153469 18%,#4ebeea 19% 26%,#153469 27% 33%,#6ccfff 34% 36%,#183a76 37%,#092149 80%);
+  border-radius:22% 22% 8% 8% / 55% 55% 20% 20%;border:.35rem solid var(--trim)}
+.chassis{inset:36% 0 7%;border-radius:15% 15% 12% 12% / 32% 32% 46% 46%}
+.lightsBar{inset:28% 4% 38%;background:linear-gradient(90deg,transparent 27%,#311733 27% 73%,transparent 73%),linear-gradient(#fff 8%,#ffbac1 25%,#ff174f 54%,#c60038 80%);
+  border:.32rem solid var(--trim);border-radius:10% / 45%;box-shadow:0 .15rem .4rem #ff5664}
+.vents{inset:8% 30% 0;background:linear-gradient(90deg,transparent 22%,#fff 22% 44%,transparent 44% 56%,#fff 56% 78%,transparent 78%);opacity:.8}
+.plate{bottom:9%;left:39%;width:22%;height:42%;background:#ffe440;color:#552470;border-radius:18%;display:grid;place-items:center;font:2.65rem/.8 var(--font);border:.25rem solid var(--trim)}
+.racerBody .spoiler{inset:29% 2% 59%;background:var(--b);border-radius:12% / 40%;box-shadow:0 .35rem #21102a}
+.pipes{inset:84% 16% 0;display:flex;justify-content:space-between}
+.pipes:before,.pipes:after{content:"";width:16%;border-radius:50%;background:radial-gradient(#140b35 40%,#adc2dd 45% 60%,#2c1e41 65%)}
+.hit .pipes:before,.hit .pipes:after{background:#ffffb3;box-shadow:0 1rem 1rem #ffcb1d,0 3.2rem 1.7rem #ff5514;animation:jet .25s ease-out infinite alternate}
+@keyframes jet{to{transform:scale(1,1.55)}}
+.missed .lightsBar{box-shadow:0 0 1.7rem .6rem #ff2727}
+#highway{position:absolute;inset:0}
+.raceHUD{position:relative;margin:auto;z-index:2;width:min(93vw,96rem);padding:1.3rem 2.6rem 2.2rem;border-radius:3.3rem}
+#raceStats{font-size:2.78rem;min-height:5.5rem;background:#30205d}
+#lapTime{min-width:11rem;font-variant-numeric:tabular-nums;color:#ffef6e}
+#flashFact{height:16rem;display:flex;justify-content:center;align-items:center;gap:3rem;--size:11rem}
+#flashFact strong{font:8rem var(--font)}
+#flashFact [data-count="2"]{--size:9rem}
+#flashFact :is([data-count="3"],[data-count="4"]){--size:6.1rem;flex-wrap:wrap;width:13rem;row-gap:1rem}
+.flash.rolling .die{animation-duration:.38s}
+#timing{border:.3rem solid #291456;border-radius:2rem;position:relative;overflow:hidden;background:#dfd8ef;height:3.25rem;margin-bottom:.7rem}
+#clockBar{background:linear-gradient(#86ffdc,#04d8ab);position:absolute;inset:0;transform-origin:left}
+#clockBar.urgent{background:linear-gradient(#ffb331,#ff5c49)}
+#seconds{font:2.45rem/1 var(--font);position:relative;display:block;text-shadow:0 .2rem white}
+.roadway{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,152rem);height:66%;
+  overflow:hidden;container-type:size;
+  --horizon:.72;--asphalt:.92;--shoulder:calc((1 - var(--asphalt)) * 50%);
+}
+/* A 45-degree tilt widens the road linearly from the horizon to full width. */
+.road{position:absolute;inset:0;perspective:calc(100cqh * var(--horizon) / (1 - var(--horizon)));perspective-origin:50% 0;overflow:hidden}
+.road:before,#markings,.checkers{position:absolute;top:0;left:50%;width:calc(100% * var(--horizon));height:110%;transform-origin:center top;transform:translateX(-50%) rotateX(45deg)}
+.road:before{content:"";background:linear-gradient(90deg,#faf8dc 1%,transparent 1% 99%,#faf8dc 99%),linear-gradient(90deg,transparent var(--shoulder),#575271 var(--shoulder),#353450 50%,#575271 calc(100% - var(--shoulder)),transparent calc(100% - var(--shoulder))),repeating-linear-gradient(white 0 8rem,#ec344c 8rem 16rem)}
+#markings{--stripe:calc(50% - var(--asphalt) * 100% / 6 - .65%);
+  background:repeating-linear-gradient(white 0 8rem,transparent 8rem 15rem);
+  clip-path:polygon(var(--stripe) 0,calc(var(--stripe) + 1.3%) 0,calc(var(--stripe) + 1.3%) 100%,calc(98.7% - var(--stripe)) 100%,calc(98.7% - var(--stripe)) 0,calc(100% - var(--stripe)) 0,calc(100% - var(--stripe)) 100%,var(--stripe) 100%);
+  animation:driveRoad .46s linear infinite}
+@keyframes driveRoad{to{background-position:0 15rem}}
+.checkers{display:none;height:12rem;background:conic-gradient(white 25%,#22162b 25% 50%,white 50% 75%,#22162b 75%) 0 0/6rem 6rem}
+.finishing .checkers{display:block;animation:crossLine 1.55s linear both}
+@keyframes crossLine{from{top:0}to{top:105%}}
+#lanes,#driver{
+  --lane-width:calc(100% * var(--asphalt) * (var(--horizon) + (1 - var(--horizon)) * var(--depth)) / 3);
+  position:absolute;top:calc(var(--depth) * 100%);
+}
+#lanes{--depth:.34;display:grid;grid-template-columns:repeat(3,1fr);width:calc(3 * var(--lane-width));left:50%;transform:translateX(-50%);bottom:0}
+#lanes button{display:flex;align-items:flex-start;justify-content:center}
+#lanes button span{
+  width:min(76%,19rem);font:6.5rem/1.38 var(--font);background:linear-gradient(#fffcee,#ffe454);color:#39145d;
+  border:.54rem solid #28145c;box-shadow:inset 0 .55rem #fff9,0 .75rem #ee7d24,0 1.23rem #211844;
+  border-radius:2.6rem;transform:translateY(-50%)
+}
+#lanes button:nth-child(2) span{background:linear-gradient(#fff,#86f6fd)}
+#lanes button:nth-child(3) span{background:linear-gradient(#fff,#ffabd9)}
+@property --depth{syntax:"<number>";inherits:false;initial-value:0}
+@property --lane{syntax:"<number>";inherits:false;initial-value:1}
+#driver{--depth:.77;width:min(23vw,26rem);left:calc(50% + (var(--lane) - 1) * var(--lane-width));
+  transform:translate(-50%,-50%);transition:--lane .32s cubic-bezier(.26,.7,.36,1);pointer-events:none}
+#driver .racerBody{animation:idleMotor .24s ease-in-out infinite alternate}
+@keyframes idleMotor{to{translate:0 -1.8%}}
+.finishing #driver{animation:winRace 1.55s ease-in forwards}
+@keyframes winRace{to{--depth:.08;transform:translate(-50%,-50%) scale(.38)}}
+
+.results{width:min(92vw,82rem);padding:2.3rem 4rem 4rem;margin-bottom:2.5rem;max-height:78svh;overflow:auto}
+.results>svg{width:8rem;height:8rem}
+.results h2{font:6rem var(--font)}
+.results h3{font:3.65rem var(--font);color:#6526b6;margin:1rem auto}
+.results p{font:900 2.85rem Nunito;margin:.55rem 0}
+.results button{font-size:3.4rem;width:28rem;min-height:7.4rem}
+.records{display:grid;gap:.35rem;list-style:none;margin-bottom:2rem}
+.records li{display:flex;justify-content:space-between;align-items:center;background:#eee7ff;padding:.18rem 2rem;border-radius:2rem;font:2.54rem var(--font)}
+.records li.latest{background:#ffdf61}
+.records b{width:6rem;text-align:left}
+@media(max-aspect-ratio:6/5){
+  #game[data-mode=flash] .stats div,#game[data-mode=puzzles] .stats div{display:none}
+  #story{font-size:3.1rem}
+  #story .quantity{--size:5.4rem}
+  .baskets button{width:5.3rem;height:5.6rem;font-size:4.6rem}
+}
+@media(max-aspect-ratio:4/5){
+  #arcade{top:max(30rem,18svh)}
+  #game[data-mode=flash]{background-size:cover}
+  .storyBoard{padding:3rem 2.4rem 4.5rem}
+  #story{font-size:4.1rem;padding:2rem 0}
+  #story strong{font-size:4.5rem}
+  #story .quantity{--size:6.6rem}
+  .workHint,.workHint button{font-size:3.2rem}
+  #puzzleStats{font-size:3.5rem;min-height:8rem}
+  .baskets{margin:2rem 0}
+  .baskets h3{font-size:4.1rem;line-height:6.3rem}
+  .baskets section>div{height:32rem}
+  .baskets button,.heldPiece{width:6.9rem;height:7.4rem;font-size:6rem}
+  .storyChoices button{min-height:11.6rem;font-size:6.25rem}
+  #arcade #verdict{font-size:4.1rem}
+  .raceHUD{padding:1.7rem 1.4rem 2.7rem}
+  #raceStats{flex-wrap:wrap;font-size:3.6rem;gap:1.3rem 3rem;padding:1.5rem 2rem;min-height:11rem}
+  #flashFact{height:23rem;--size:14rem}
+  #flashFact [data-count="2"]{--size:12rem}
+  #flashFact :is([data-count="3"],[data-count="4"]){--size:8.4rem;width:18rem}
+  #timing{height:4.8rem;margin-bottom:1.5rem}
+  #seconds{font-size:3.8rem}
+  .roadway{height:69%}
+  #lanes{--depth:.41}
+  #lanes button span{width:88%;font-size:8.5rem;line-height:1.55}
+  #driver{width:24vw}
+  .results{max-height:72svh}
+  .results p,.records li{font-size:3.7rem}
+  .results button{min-height:10rem;font-size:4rem}
+}
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){
+  #arcade{top:26rem}
+  .storyBoard{padding:2rem}
+  #story{font-size:3.6rem}
+  #flashFact{height:17rem}
+  #raceStats{font-size:3rem;padding:.8rem;gap:1rem;min-height:6rem}
+  .roadway{height:68%}
+}
+@media(max-height:540px) and (min-aspect-ratio:6/5){
+  #arcade{top:12rem}
+  .storyBoard{padding:1.3rem 2rem 2rem;width:min(124rem,95vw)}
+  #story{min-height:13rem;padding:.7rem 0;font-size:3.1rem}
+  #story .quantity{--size:5.2rem}
+  #story strong{margin-top:.3rem}
+  .baskets{margin:.75rem 0}
+  .baskets section>div{height:16rem}
+  .baskets button{height:5.2rem}
+  #lanes{--depth:.39}
+}
+
